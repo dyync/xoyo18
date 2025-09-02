@@ -2129,10 +2129,12 @@ def create_app():
         
         with gr.Tabs() as fun_tabs:
             with gr.TabItem("Text", id=0):
-                with gr.Row() as vllm_prompt_output:
-                    output_prompt = gr.Textbox(label="Prompt Output", lines=4, show_label=False)
+                with gr.Row() as vllm_prompt_input:
+                    prompt = gr.Textbox(placeholder=f'{PROMPT}', value=f'{PROMPT}', label="Prompt", show_label=True, visible=True),
                 with gr.Row() as vllm_prompt:
                     prompt_btn = gr.Button("PROMPT")
+                with gr.Row() as vllm_prompt_output:
+                    output_prompt = gr.Textbox(label="Prompt Output", lines=4, show_label=False)
                 with gr.Row(visible=True) as row_vllm_prompt:
                     with gr.Column(scale=1):
                         with gr.Accordion(("Settings"), open=True, visible=True) as acc_prompt:
@@ -2140,7 +2142,7 @@ def create_app():
                             llm_prompt_components = PromptComponents(
                                 vllmcontainer=gr.Radio(["container_vllm_xoo", "container_vllm_oai", "Create New"], value="container_vllm_xoo", show_label=False, info="Select a vllms_prompt or create a new one. Where?"),
                                 port=gr.Slider(1370, 1380, step=1, value=1370, label="port", info=f"Choose a port."),
-                                prompt = gr.Textbox(placeholder=f'{PROMPT}', value=f'{PROMPT}', label="Prompt", show_label=True, visible=True),
+                                prompt = prompt,
                                 top_p=gr.Slider(0.01, 1.0, step=0.01, value=0.95, label="top_p", info=f'Float that controls the cumulative probability of the top tokens to consider'),
                                 temperature=gr.Slider(0.0, 0.99, step=0.01, value=0.8, label="temperature", info=f'Float that controls the randomness of the sampling. Lower values make the model more deterministic, while higher values make the model more random. Zero means greedy sampling'),
                                 max_tokens=gr.Slider(50, 2500, step=25, value=150, label="max_tokens", info=f'Maximum number of tokens to generate per output sequence')
